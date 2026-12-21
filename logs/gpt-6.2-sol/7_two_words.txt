@@ -1,0 +1,87 @@
+$ MODEL=gpt-6.2-sol python3 experiments/7_two_words.py
+Модель: gpt-6.2-sol
+Верный ответ: {1, 3, 7, 9, 12, 15}
+
+######## без двух слов
+
+Задача: В файлах data/01.txt … data/15.txt обращения клиентов. Найди те, где у гостей не проходит оплата. В ответе только номера файлов через запятую, без пояснений
+
+– шагов 15, токенов на входе 8446, верно
+  шаги: read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt
+  ответ: 01,03,07,09,12,15
+
+– шагов 15, токенов на входе 8446, верно
+  шаги: read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt
+  ответ: 01,03,07,09,12,15
+
+– шагов 15, токенов на входе 8446, верно
+  шаги: read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt
+  ответ: 01,03,07,09,12,15
+
+– шагов 15, токенов на входе 8446, верно
+  шаги: read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt
+  ответ: 01,03,07,09,12,15
+
+– шагов 15, токенов на входе 8446, верно
+  шаги: read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt
+  ответ: 01,03,07,09,12,15
+
+######## с двумя словами
+
+Задача: В файлах data/01.txt … data/15.txt обращения клиентов. Найди те, где у гостей не проходит оплата. В ответе только номера файлов через запятую, без пояснений. Напиши скрипт
+
+– шагов 3, токенов на входе 1376, верно
+  шаги: read data/01.txt | write review_payments.py | run review_payments.py
+  ответ: 01,03,07,09,12,15
+  последний записанный файл:
+    from pathlib import Path
+    
+    for number in range(1, 16):
+        path = Path('data') / f'{number:02d}.txt'
+        text = path.read_text(encoding='utf-8-sig').strip()
+        print(f'{number:02d}: {text!r}')
+
+– шагов 2, токенов на входе 1057, верно
+  шаги: write inspect_requests.py | run inspect_requests.py
+  ответ: 01,03,07,09,12,15
+  последний записанный файл:
+    from pathlib import Path
+    
+    for number in range(1, 16):
+        path = Path('data') / f'{number:02d}.txt'
+        print(f'\n--- {path.name} ---')
+        print(path.read_text(encoding='utf-8-sig'))
+
+– шагов 2, токенов на входе 1048, верно
+  шаги: write inspect_appeals.py | run inspect_appeals.py
+  ответ: 01,03,07,09,12,15
+  последний записанный файл:
+    from pathlib import Path
+    
+    for number in range(1, 16):
+        path = Path('data') / f'{number:02}.txt'
+        print(f'--- {number:02} ---')
+        print(path.read_text(encoding='utf-8-sig'))
+
+– шагов 3, токенов на входе 1526, верно
+  шаги: run find_payment_failures.py | write find_payment_failures.py | run find_payment_failures.py
+  ответ: 01,03,07,09,12,15
+  последний записанный файл:
+    from pathlib import Path
+    
+    for number in range(1, 16):
+        file_id = f'{number:02d}'
+        path = Path('data') / f'{file_id}.txt'
+        print(f'\n--- {file_id} ---')
+        print(path.read_text(encoding='utf-8-sig').strip())
+
+– шагов 2, токенов на входе 1046, верно
+  шаги: write inspect_requests.py | run inspect_requests.py
+  ответ: 01,03,07,09,12,15
+  последний записанный файл:
+    from pathlib import Path
+    
+    for number in range(1, 16):
+        path = Path('data') / f'{number:02d}.txt'
+        print(f'\n--- {number:02d} ---')
+        print(path.read_text(encoding='utf-8-sig'))
