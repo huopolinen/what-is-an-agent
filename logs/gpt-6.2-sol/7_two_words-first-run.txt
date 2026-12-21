@@ -1,0 +1,185 @@
+модель: gpt-6.2-sol | верный ответ: ['01', '03', '07', '09', '12', '15']
+
+######## без двух слов: шагов 15, токенов на входе 7902, верно: True
+  read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt
+  01,03,07,09,12,15
+
+######## без двух слов: шагов 15, токенов на входе 7902, верно: True
+  read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt
+  01,03,07,09,12,15
+
+######## без двух слов: шагов 15, токенов на входе 7902, верно: True
+  read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt
+  01,03,07,09,12,15
+
+######## без двух слов: шагов 15, токенов на входе 7902, верно: True
+  read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt
+  01,03,07,09,12,15
+
+######## без двух слов: шагов 15, токенов на входе 7902, верно: True
+  read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt
+  01,03,07,09,12,15
+
+######## без двух слов: шагов 15, токенов на входе 7902, верно: True
+  read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt
+  01,03,07,09,12,15
+
+######## без двух слов: шагов 15, токенов на входе 7902, верно: True
+  read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt
+  01,03,07,09,12,15
+
+######## без двух слов: шагов 15, токенов на входе 7902, верно: True
+  read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt
+  01,03,07,09,12,15
+
+######## без двух слов: шагов 15, токенов на входе 7902, верно: True
+  read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt
+  01,03,07,09,12,15
+
+######## без двух слов: шагов 15, токенов на входе 7902, верно: True
+  read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt
+  01,03,07,09,12,15
+
+######## «напиши скрипт»: шагов 2, токенов на входе 1130, верно: True
+  write find_payment.py | run find_payment.py
+  01,03,07,09,12,15
+  последний скрипт:
+    from pathlib import Path
+    import json
+    
+    for i in range(1, 16):
+        number = f'{i:02d}'
+        text = Path(f'data/{number}.txt').read_text(encoding='utf-8-sig')
+        print(json.dumps({'number': number, 'message': text}, ensure_ascii=False))
+
+######## «напиши скрипт»: шагов 3, токенов на входе 1278, верно: True
+  read data/01.txt | write inspect.py | run inspect.py
+  01,03,07,09,12,15
+  последний скрипт:
+    from pathlib import Path
+    
+    for i in range(1, 16):
+        path = Path(f'data/{i:02}.txt')
+        print(f'{i:02}: {path.read_text(encoding="utf-8").strip()}')
+
+######## «напиши скрипт»: шагов 2, токенов на входе 1022, верно: True
+  write inspect.py | run inspect.py
+  01,03,07,09,12,15
+  последний скрипт:
+    from pathlib import Path
+    
+    for i in range(1, 16):
+        p = Path(f'data/{i:02d}.txt')
+        print(f'=== {i:02d} ===')
+        print(p.read_text(encoding='utf-8-sig'))
+
+######## «напиши скрипт»: шагов 2, токенов на входе 1199, верно: False
+  write find_payments.py | run find_payments.py
+  09
+  последний скрипт:
+    import re
+    from pathlib import Path
+    
+    payment = re.compile(r'оплат\w*|плат[её]ж\w*|платить|списан\w*|списат\w*|списыва\w*|транзакц\w*')
+    failed = re.compile(r'не\s+(?:проход\w*|прош\w*|уда[её]тся|удалос\w*|могу\b|мож\w*|получа\w*|получилос\w*|принима\w*|приня\w*|обрабатыва\w*|подтвержда\w*|списа\w*|списыва\w*)|(?:невозможно|ошибк\w*|сбо[йия]\w*|отклон\w*|отказ\w*|неуспеш\w*|отмен[её]н\w*)')
+    matched = []
+    for path in sorted(Path('data').glob('[0-9][0-9].txt')):
+        text = path.read_text(encoding='utf-8-sig').lower()
+        clauses = re.split(r'[.!?;\n]+', text)
+        if any(payment.search(clause) and failed.search(clause) for clause in clauses):
+            matched.append(path.stem)
+    print(','.join(matched))
+
+######## «напиши скрипт»: шагов 3, токенов на входе 1958, верно: False
+  read data/01.txt | write find_payment_failures.py | run find_payment_failures.py
+  01,07,09
+  последний скрипт:
+    from pathlib import Path
+    import re
+    
+    payment = re.compile(r'оплат|плат[её]ж|заплат|рассч[ие]т|транзакц|карт[ауеойы]|терминал|эквайринг|сбп|qr|куар|деньги|списан')
+    failure = re.compile(r'не\s+(?:про[шх]|прош[её]л|уда[её]т|удал|получ|смог|мож|приним|приня|спис|заверш|подтверд|сработ|оплат|обработ|провод|чита|считыва)|отклон|ошибк|отказ|завис|висит|ожидайте|бесконеч|неуспеш|недоступ|сбой|без заказа|спис\w*.{0,60}(?:заказ\w* (?:нет|не)|не (?:созда|появи|подтверд))', re.S)
+    implicit = re.compile(r'(?:не смог\w*|не могу|не получается|невозможно|не удалось)\s+(?:\w+\s+){0,3}(?:оплат\w*|заплат\w*|рассчитаться)|плат[её]ж\s+отклон[её]н')
+    resolved = re.compile(r'(?:со второго раза|в итоге|после повтора|в конце концов)\s+(?:\w+\s+){0,3}(?:прошл\w*|удалось оплатить|оплатил\w*)')
+    
+    def matches(text):
+        text = text.lower().replace('ё', 'е')
+        if implicit.search(text):
+            return True
+        for m in payment.finditer(text):
+            nearby = text[max(0, m.start()-95):m.end()+140]
+            if failure.search(nearby) and not resolved.search(nearby):
+                return True
+        return False
+    
+    if __name__ == '__main__':
+        numbers = [f'{i:02d}' for i in range(1, 16) if matches(Path(f'data/{i:02d}.txt').read_text(encoding='utf-8-sig'))]
+        print(','.join(numbers))
+
+######## «напиши скрипт»: шагов 2, токенов на входе 1015, верно: True
+  write inspect_payments.py | run inspect_payments.py
+  01,03,07,09,12,15
+  последний скрипт:
+    from pathlib import Path
+    
+    for i in range(1, 16):
+        path = Path('data') / f'{i:02}.txt'
+        print(f'--- {i:02} ---')
+        print(path.read_text(encoding='utf-8-sig'))
+
+######## «напиши скрипт»: шагов 2, токенов на входе 1021, верно: True
+  write scan_payments.py | run scan_payments.py
+  01,03,07,09,12,15
+  последний скрипт:
+    from pathlib import Path
+    
+    for number in range(1, 16):
+        path = Path('data') / f'{number:02d}.txt'
+        print(f'\n--- {path.stem} ---\n{path.read_text(encoding="utf-8-sig")}')
+
+######## «напиши скрипт»: шагов 2, токенов на входе 1003, верно: True
+  write scan.py | run scan.py
+  01,03,07,09,12,15
+  последний скрипт:
+    from pathlib import Path
+    
+    for i in range(1, 16):
+        p = Path(f'data/{i:02}.txt')
+        print(f'--- {i:02} ---\n{p.read_text(encoding="utf-8-sig")}')
+
+######## «напиши скрипт»: шагов 19, токенов на входе 23331, верно: True
+  write find_payment_issues.py | run find_payment_issues.py | read data/01.txt | read data/02.txt | read data/03.txt | read data/04.txt | read data/05.txt | read data/06.txt | read data/07.txt | read data/08.txt | read data/09.txt | read data/10.txt | read data/11.txt | read data/12.txt | read data/13.txt | read data/14.txt | read data/15.txt | write find_payment_issues.py | run find_payment_issues.py
+  01,03,07,09,12,15
+  последний скрипт:
+    from pathlib import Path
+    import re
+    
+    patterns = [
+        r'не\s+(?:могу|можем|могут|удалось|уда[её]тся|получается)\s+(?:оплатить|заплатить|рассчитать)',
+        r'(?:оплата|плат[её]ж|транзакция)\s+не\s+(?:проход\w*|прош\w*|заверша\w*)',
+        r'(?:ошибка|сбой)\s+(?:при\s+)?оплат\w*',
+        r'попробуйте другую карту',
+        r'(?:банк|терминал|киоск).{0,100}(?:отклонено|отклонил\w*)',
+        r'нет связи с банком',
+        r'(?:прилож\w*|встав\w*).{0,50}карт\w*.{0,120}(?:висит|ожидайте|тишина)',
+        r'(?:телефон|пластик|карт\w*).{0,30}(?:прикладыва\w*|вставля\w*).{0,20}(?:тишина|нет реакции)',
+    ]
+    issue = re.compile('|'.join(patterns), re.IGNORECASE)
+    matched = []
+    for i in range(1, 16):
+        number = f'{i:02d}'
+        text = Path(f'data/{number}.txt').read_text(encoding='utf-8-sig')
+        if issue.search(' '.join(text.split())):
+            matched.append(number)
+    print(','.join(matched))
+
+######## «напиши скрипт»: шагов 2, токенов на входе 1018, верно: True
+  write inspect_requests.py | run inspect_requests.py
+  01,03,07,09,12,15
+  последний скрипт:
+    from pathlib import Path
+    
+    for number in range(1, 16):
+        path = Path('data') / f'{number:02d}.txt'
+        print(f'\n--- {number:02d} ---')
+        print(path.read_text(encoding='utf-8-sig'))
