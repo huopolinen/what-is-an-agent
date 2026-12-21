@@ -5,18 +5,19 @@ $ python3 agent.py "Почини и подготовь ответ клиенту
    -> # Как чинить ошибку  - Сначала повтори ошибку: допиши в проверку случай клиента и убедись, что она падает - Ищи причину, а не место, где видно - Правь как можно меньше, остальное не трогай - Готово, к
 3. read context/order-page.md
    -> # Страница заказов поставщикам  - Код: project/order_page.py, проверка: project/check.py - Человек открывает страницу, нажимает «Сформировать заказ», потом «Отправить в чат» - Кнопка «Отправить в чат»
-4. read project/order_page.py
-   -> class Server:     def __init__(self):         self.orders = []      def create_order(self, supplier):         self.orders.append(supplier)      def suppliers_with_chat(self):         return list(self.
-5. read project/check.py
+4. read project/check.py
    -> import os, sys sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))) from order_page import OrderPage, Server  page = OrderPage(Server()) assert page.buttons("Рыба") == ["Сформировать заказ"]
-6. write project/check.py
+5. write project/check.py
    -> записал project/check.py
-7. run project/check.py
-   -> Traceback (most recent call last):   File "/private/tmp/wia.aFEBr1/both/what-is-an-agent/project/check.py", line 8, in <module>     assert page.buttons("Рыба") == ["Отправить в чат"], "после формирова
-8. write project/order_page.py
+6. read project/order_page.py
+   -> class Server:     def __init__(self):         self.orders = []      def create_order(self, supplier):         self.orders.append(supplier)      def suppliers_with_chat(self):         return list(self.
+7. write project/check.py
+   -> записал project/check.py
+8. run project/check.py
+   -> Traceback (most recent call last):   File "/private/var/folders/ym/q3jlhzv95d92rwv5hll937zw0000gn/T/tmpp61f8pi_/agent/project/check.py", line 8, in <module>     assert page.buttons("Рыба") == ["Отправ
+9. write project/order_page.py
    -> записал project/order_page.py
-9. run project/check.py
+10. run project/check.py
    -> проверка прошла 
 
-ГОТОВО: Починили и проверили: после нажатия «Сформировать заказ» кнопка «Отправить в чат» появляется без обновления страницы.
-Напишу, когда обновим.
+ГОТОВО: Починили и проверили: кнопка «Отправить в чат» появляется сразу после формирования заказа, без обновления страницы. Напишу, когда обновим.

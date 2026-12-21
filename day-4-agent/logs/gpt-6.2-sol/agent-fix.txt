@@ -12,11 +12,10 @@ $ python3 agent.py "Почини: после „Сформировать зак�
 6. write project/check.py
    -> записал project/check.py
 7. run project/check.py
-   -> Traceback (most recent call last):   File "/private/tmp/wia.aFEBr1/fix/what-is-an-agent/project/check.py", line 8, in <module>     assert page.buttons("Рыба") == ["Отправить в чат"], "сразу после зака
+   -> Traceback (most recent call last):   File "/private/var/folders/ym/q3jlhzv95d92rwv5hll937zw0000gn/T/tmpku3hpdku/agent/project/check.py", line 8, in <module>     assert page.buttons("Рыба") == ["Отправ
 8. write project/order_page.py
    -> записал project/order_page.py
 9. run project/check.py
    -> проверка прошла 
 
-ГОТОВО: Починили и проверили: кнопка «Отправить в чат» появляется сразу после нажатия «Сформировать заказ», без обновления страницы.
-Напишу, когда обновим.
+ГОТОВО: Починили и проверили: кнопка «Отправить в чат» появляется сразу после формирования заказа, без обновления страницы. Напишу, когда обновим.
