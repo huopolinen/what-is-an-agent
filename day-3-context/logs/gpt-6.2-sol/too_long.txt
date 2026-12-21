@@ -1,0 +1,19 @@
+$ MODEL=gpt-6.2-sol python3 day-3-context/too_long.py
+
+######## три коротких текста
+Токенов на входе: 264. Ответила:
+Ошибку с кнопкой уже починили и проверили, но обновление пока не вышло. Напишу, когда обновим.
+
+######## + 93 тысячи знаков чужого кода
+Токенов на входе: 21770. Ответила:
+Починили кнопку «Отправить в чат» и проверили, что она работает. У вас исправление пока недоступно — напишу, когда обновим.
+
+######## + 9 миллионов знаков чужого кода
+Не ответила. Ошибка 400 {
+  "error": {
+    "message": "Input tokens exceed the configured limit of 922000 tokens. Your messages resulted in 2315102 tokens. Please reduce the length of the messages.",
+    "type": "invalid_request_error",
+    "param": "messages",
+    "code": "context_length_exceeded"
+  }
+}

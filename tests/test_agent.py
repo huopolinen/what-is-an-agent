@@ -5,7 +5,7 @@
 import contextlib, io, json, os, pathlib, runpy, shutil, sys, tempfile, unittest
 from unittest import mock
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent / "day-4-agent"
 KEY = "test-key-not-real"
 
 

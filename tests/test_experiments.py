@@ -5,10 +5,11 @@
 import importlib, json, os, pathlib, subprocess, sys, unittest
 from unittest import mock
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "experiments"))
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT), str(ROOT / "day-5-practice")]
 import common
 
-two_words = importlib.import_module("7_two_words")
+two_words = importlib.import_module("two_words")
 
 
 class CheckAnswerTest(unittest.TestCase):
