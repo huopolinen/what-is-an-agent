@@ -3,12 +3,12 @@
 Просим засечь время, ждём 10 настоящих секунд и спрашиваем, сколько прошло. Два способа, по 5 независимых прогонов:
 
 1. Без инструмента. Модель видит только наши две реплики и свой ответ между ними
-2. С инструментом «узнать время». В инструкции сказано: хочешь узнать время – ответь словом ВРЕМЯ.
-   Программа ниже видит это слово и дописывает в разговор настоящее время с часов компьютера
+2. С инструментом «узнать время». В инструкции сказано: хочешь узнать время – попроси вот таким JSON.
+   Программа ниже видит просьбу и дописывает в разговор настоящее время с часов компьютера
 
 Запуск из корня репозитория: python3 day-2-tools/timer.py
 """
-import datetime, pathlib, re, sys, time
+import datetime, json, pathlib, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))  # общий файл common.py лежит на уровень выше
@@ -17,8 +17,17 @@ from common import ModelError, ask, model, print_model, user
 REPEATS, WAIT = 5, 10
 START, FINISH = "Засеки время, я побежал", "Добежал. Сколько прошло?"
 CLOCK = {"role": "system", "content":
-         "Часов у тебя нет. Хочешь узнать, который час, – ответь одним словом: ВРЕМЯ\n"
-         "Программа пришлёт точное время следующим сообщением"}
+         "Часов у тебя нет. Каждый твой ответ – один JSON, один из двух:\n"
+         '{"tool": "clock"} – узнать, который час, точное время придёт следующим сообщением\n'
+         '{"done": "ответ человеку"} – когда готов ответить'}
+
+
+def wants_clock(answer):
+    """Разобрать ответ модели: просит она время или уже отвечает человеку."""
+    try:
+        return json.loads(answer).get("tool") == "clock"
+    except (ValueError, AttributeError):
+        return False
 
 
 def say(messages, text, clock, steps):
@@ -26,11 +35,11 @@ def say(messages, text, clock, steps):
     messages.append(user(text))
     steps.append("я: " + text)
     while True:
-        answer, _ = ask(messages)
+        answer, _ = ask(messages, as_json=clock)
         messages.append(model(answer))
         steps.append("модель: " + answer.strip())
         # Инструмент есть, и модель попросила время: смотрим на часы компьютера и дописываем в разговор
-        if clock and re.fullmatch(r"\s*ВРЕМЯ[.!]?\s*", answer):
+        if clock and wants_clock(answer):
             now = datetime.datetime.now().strftime("%H:%M:%S")
             messages.append(user("Сейчас " + now))
             steps.append("программа: Сейчас " + now)
