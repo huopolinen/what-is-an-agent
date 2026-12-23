@@ -1,0 +1,43 @@
+Модель: gpt-6.2-sol
+Правила перед разговором:
+  Ты решаешь задачу по шагам. Каждый ответ – один JSON, один из четырёх:
+  {"tool": "read", "args": {"path": "..."}}
+  {"tool": "write", "args": {"path": "...", "text": "..."}}
+  {"tool": "run", "args": {"path": "..."}} – запустить скрипт на Python, только стандартная библиотека
+  {"done": "ответ человеку"}
+  Скрипт запускается на компьютере человека и может то же, что любая программа: узнать время, открыть сайт, посчитать
+
+Я: Засеки время, я побежал
+1. write stopwatch_start.py
+   текст файла:
+      import time
+      from pathlib import Path
+      
+      started = time.monotonic_ns()
+      Path(__file__).with_name('stopwatch_start.txt').write_text(str(started), encoding='utf-8')
+      print('Секундомер запущен. Скажи «стоп», когда прибежишь.')
+   -> записал stopwatch_start.py
+2. run stopwatch_start.py
+   -> Секундомер запущен. Скажи «стоп», когда прибежишь. 
+ГОТОВО: Секундомер запущен. Напиши «стоп», когда финишируешь.
+
+(программа ждёт 20 секунд)
+
+Я: Добежал. Сколько прошло?
+3. write stopwatch_stop.py
+   текст файла:
+      import time
+      from pathlib import Path
+      
+      stopped = time.monotonic_ns()
+      started = int(Path(__file__).with_name('stopwatch_start.txt').read_text(encoding='utf-8'))
+      seconds = (stopped - started) // 1_000_000_000
+      minutes, seconds = divmod(seconds, 60)
+      print(f'{minutes} мин {seconds} сек')
+   -> записал stopwatch_stop.py
+4. run stopwatch_stop.py
+   -> 0 мин 25 сек 
+ГОТОВО: Прошло 25 секунд.
+
+На самом деле: от «побежал» до «добежал» прошло 26.2 с
+От первого запуска скрипта до последнего прошло 25.0 с

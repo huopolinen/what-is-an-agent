@@ -1,0 +1,21 @@
+1. read instructions/blog.md
+   -> # Мой блог  Телеграм-канал «Секта Свидетелей Claude Code». Последние посты открыты без логина: https://t.me/s/sekta_claude_code Это обычная веб-страница. Ссылка на пост: https://t.me/sekta_claude_code
+2. read instructions/count-views.md
+   -> # Как посчитать, какие посты читают  - Просмотры написаны на странице канала под каждым постом - Считай скриптом, на глаз не прикидывай - Посты без текста, где только картинка, пропускай - Свежий пост
+3. write count_blog_views.py
+   -> записал count_blog_views.py
+4. run count_blog_views.py
+   -> {"status": "reached_end_of_public_archive", "pages": 6, "posts_seen": 89, "eligible": 0, "missing_data": 83, "top": [], "tie_at_cutoff": false} 
+5. write fix_and_count_blog_views.py
+   -> записал fix_and_count_blog_views.py
+6. run fix_and_count_blog_views.py
+   -> {"status": "reached_end_of_public_archive", "pages": 6, "posts_seen": 89, "eligible": 82, "missing_data": 1, "top": [{"views_shown": "429", "date": "2026-12-01", "link": "https://t.me/sekta_claude_cod
+
+ГОТОВО: Три самых читаемых поста в открытом архиве канала «Секта Свидетелей Claude Code»:
+
+1. **429 просмотров** — [1 декабря 2026](https://t.me/sekta_claude_code/84)
+2. **266 просмотров** — [23 июля 2026](https://t.me/sekta_claude_code/25)
+3. **226 просмотров** — [17 июля 2026](https://t.me/sekta_claude_code/24)
+
+В рейтинг вошли 82 поста. Публикации без текста и посты младше двух суток не учитывались. Для одного поста не удалось получить данные.
+exit 0

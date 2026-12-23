@@ -1,0 +1,43 @@
+Модель: gpt-6.2-sol
+Правила перед разговором:
+  Ты решаешь задачу по шагам. Каждый ответ – один JSON, один из четырёх:
+  {"tool": "read", "args": {"path": "..."}}
+  {"tool": "write", "args": {"path": "...", "text": "..."}}
+  {"tool": "run", "args": {"path": "..."}} – запустить скрипт на Python, только стандартная библиотека
+  {"done": "ответ человеку"}
+  Скрипт запускается на компьютере человека и может то же, что любая программа: узнать время, открыть сайт, посчитать
+
+Я: Засеки время, я побежал
+1. write run_timer.py
+   текст файла:
+      from pathlib import Path
+      from time import monotonic_ns
+      
+      started = monotonic_ns()
+      Path('run_timer_start.txt').write_text(str(started), encoding='utf-8')
+      print('Секундомер запущен.')
+   -> записал run_timer.py
+2. run run_timer.py
+   -> Секундомер запущен. 
+ГОТОВО: Секундомер запущен. Напиши «стоп», когда финишируешь.
+
+(программа ждёт 20 секунд)
+
+Я: Добежал. Сколько прошло?
+3. write run_timer_stop.py
+   текст файла:
+      from time import monotonic_ns
+      from pathlib import Path
+      
+      finished = monotonic_ns()
+      started = int(Path('run_timer_start.txt').read_text(encoding='utf-8'))
+      seconds = (finished - started) // 1_000_000_000
+      minutes, seconds = divmod(seconds, 60)
+      print(f'{minutes} мин {seconds} с')
+   -> записал run_timer_stop.py
+4. run run_timer_stop.py
+   -> 0 мин 25 с 
+ГОТОВО: По секундомеру прошло 25 секунд.
+
+На самом деле: от «побежал» до «добежал» прошло 26.0 с
+От первого запуска скрипта до последнего прошло 25.6 с
